@@ -1,12 +1,11 @@
 package com.ai.lianxishi.controller;
 
+import com.ai.lianxishi.common.Result;
 import com.ai.lianxishi.entity.Banner;
 import com.ai.lianxishi.service.BannerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -23,7 +22,27 @@ public class BannerController {
 
     @Operation(summary = "查询激活状态的轮播图")
     @GetMapping("/active")
-    public List<Banner> listActive() {
-        return bannerService.listActiveBanners();
+    public Result<List<Banner>> listActive() {
+        return Result.ok(bannerService.listActiveBanners());
+    }
+
+    @Operation(summary = "新增轮播图")
+    @PostMapping
+    public Result<Long> create(@RequestBody Banner banner) {
+        return Result.ok(bannerService.createBanner(banner));
+    }
+
+    @Operation(summary = "更新轮播图")
+    @PutMapping
+    public Result<Void> update(@RequestBody Banner banner) {
+        bannerService.updateBanner(banner);
+        return Result.ok();
+    }
+
+    @Operation(summary = "删除轮播图")
+    @DeleteMapping("/{id}")
+    public Result<Void> delete(@PathVariable Long id) {
+        bannerService.deleteBanner(id);
+        return Result.ok();
     }
 }

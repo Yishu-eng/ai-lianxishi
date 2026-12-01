@@ -42,4 +42,28 @@ public class BannerServiceImpl extends ServiceImpl<BannerMapper, Banner> impleme
         redisTemplate.opsForValue().set(CACHE_KEY, banners, CACHE_TTL_MINUTES, TimeUnit.MINUTES);
         return banners;
     }
+
+    @Override
+    public Long createBanner(Banner banner) {
+        baseMapper.insert(banner);
+        evictCache();
+        return banner.getId();
+    }
+
+    @Override
+    public void updateBanner(Banner banner) {
+        baseMapper.updateById(banner);
+        evictCache();
+    }
+
+    @Override
+    public void deleteBanner(Long id) {
+        baseMapper.deleteById(id);
+        evictCache();
+    }
+
+    /** 写操作后主动失效缓存：下次查询会回源查库并回填，避免读到旧数据 */
+    private void evictCache() {
+        redisTemplate.delete(CACHE_KEY);
+    }
 }
