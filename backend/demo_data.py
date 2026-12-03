@@ -75,4 +75,20 @@ d2 = r["data"]
 dist = {lv: sum(1 for q in d2["questions"] if q["difficulty"] == lv) for lv in (1, 2, 3)}
 print("随机卷 ID:", pid2, "| 题数", len(d2["questions"]), "| 难度分布", dist,
       "| 分值合计", sum(q["score"] for q in d2["questions"]))
+
+# 发布手工卷，供考试演示用（开考要求试卷已发布）
+call("PUT", "/api/paper/%s/publish" % pid)
+
+# 造一场已交卷的演示考试，老师能直接看到判卷结果和考试记录
+s, r = call("POST", "/api/exam/start",
+            {"paperId": pid, "studentName": "演示考生", "durationMinutes": 60})
+if r.get("code") == 200:
+    record_id = r["data"]
+    answers = [{"questionId": q["questionId"], "studentAnswer": "A"}
+               for q in d["questions"][:2]]
+    s, r = call("POST", "/api/exam/submit", {"recordId": record_id, "answers": answers})
+    if r.get("code") == 200:
+        res = r["data"]
+        print("演示考试: 记录ID=%d | 客观分=%d | 主观分=%d | 总分=%d" % (
+            record_id, res["objectiveScore"], res["subjectiveScore"], res["totalScore"]))
 print("\n演示数据已就绪，明天打开 Knife4j 直接能看。")
