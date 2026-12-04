@@ -1,5 +1,8 @@
-"""演示数据准备：造 15 道虚构题目（每个难度 5 道），不清理，供周五现场演示用。
-重复运行会先清掉旧演示题再重建，不会越堆越多。"""
+"""演示数据准备（幂等版）：题目按标题复用，ID 稳定不变。
+
+重复运行不会删题重插，自增 ID 不再往上涨——录制脚本里写死的参数始终有效。
+只在缺失时补造题目/试卷/考试，最后打印一份「演示参数速查表」，照着填即可。
+"""
 import json
 import urllib.request
 import urllib.error
@@ -22,66 +25,75 @@ def call(method, path, body=None, params=None):
         return e.code, e.read().decode("utf-8", errors="replace")
 
 
-# 清掉旧的演示题（标题带"演示题"标记的）
+# ---------- 1. 题目：按标题复用，缺的才补 ----------
 s, r = call("GET", "/api/question/list", params={"keyword": "演示题", "pageSize": 200})
-for q in r["data"]["records"]:
-    call("DELETE", "/api/question/%s" % q["id"])
-print("已清理旧演示题:", r["data"]["total"], "道")
+existing = {q["title"]: q["id"] for q in r["data"]["records"]}
 
-created = []
+qids = []
+created_count = 0
 for difficulty, label in ((1, "简单"), (2, "中等"), (3, "困难")):
     for i in range(1, 6):
-        q = {
-            "categoryId": 1,
-            "title": "演示题-%s-%02d" % (label, i),
-            "type": 1,
-            "difficulty": difficulty,
-            "optionsJson": '[{"key":"A","text":"选项A"},{"key":"B","text":"选项B"}]',
-            "answer": "A",
-            "analysis": "演示用解析",
-            "score": 5,
-        }
-        s, r = call("POST", "/api/question", q)
-        assert r.get("code") == 200, "造题失败: %s" % r
-        created.append(r["data"])
-print("已创建演示题:", len(created), "道")
-print("题目ID列表:", created)
+        title = "演示题-%s-%02d" % (label, i)
+        if title in existing:
+            qids.append(existing[title])
+        else:
+            q = {
+                "categoryId": 1,
+                "title": title,
+                "type": 1,
+                "difficulty": difficulty,
+                "optionsJson": '[{"key":"A","text":"选项A"},{"key":"B","text":"选项B"}]',
+                "answer": "A",
+                "analysis": "演示用解析",
+                "score": 5,
+            }
+            s, r = call("POST", "/api/question", q)
+            assert r.get("code") == 200, "造题失败: %s" % r
+            qids.append(r["data"])
+            created_count += 1
+print("演示题: 复用 %d 道, 新建 %d 道" % (len(qids) - created_count, created_count))
+print("题目ID: 简单=%s | 中等=%s | 困难=%s" % (qids[:5], qids[5:10], qids[10:]))
 
-# 用前 4 道造一个 20 分的手工卷，方便演示详情
-body = {
-    "name": "演示试卷-手工组卷",
-    "totalScore": 20,
-    "items": [{"questionId": qid, "score": 5} for qid in created[:4]],
-}
-s, r = call("POST", "/api/paper/manual", body)
-assert r.get("code") == 200, "造卷失败: %s" % r
-pid = r["data"]
-print("已创建演示试卷 ID:", pid)
 
-s, r = call("GET", "/api/paper/%s" % pid)
+# ---------- 2. 手工卷：复用已发布的那一份 ----------
+def find_paper(keyword, published_only=False):
+    s, r = call("GET", "/api/paper/list", params={"pageNum": 1, "pageSize": 200})
+    rows = r["data"]["records"]
+    rows = [p for p in rows if p["name"] == keyword]
+    if published_only:
+        rows = [p for p in rows if p["status"] == 1]
+    return max(rows, key=lambda p: p["id"])["id"] if rows else None
+
+
+manual_id = find_paper("演示试卷-手工组卷", published_only=True)
+if manual_id is None:
+    body = {
+        "name": "演示试卷-手工组卷",
+        "totalScore": 20,
+        "items": [{"questionId": qid, "score": 5} for qid in qids[:4]],
+    }
+    s, r = call("POST", "/api/paper/manual", body)
+    assert r.get("code") == 200, "造卷失败: %s" % r
+    manual_id = r["data"]
+    call("PUT", "/api/paper/%s/publish" % manual_id)
+print("已发布手工卷 ID:", manual_id)
+
+random_id = find_paper("演示试卷-随机抽题")
+if random_id is None:
+    body = {"name": "演示试卷-随机抽题", "totalScore": 100, "count": 10,
+            "easyRatio": 5, "mediumRatio": 3, "hardRatio": 2}
+    s, r = call("POST", "/api/paper/random", body)
+    assert r.get("code") == 200, "随机造卷失败: %s" % r
+    random_id = r["data"]
+print("随机卷 ID:", random_id)
+
+s, r = call("GET", "/api/paper/%s" % manual_id)
 d = r["data"]
-print("试卷详情: 题数=%d, 总分=%d, 明细=%s" % (
-    d["questionCount"], sum(q["score"] for q in d["questions"]),
-    [(q["sortOrder"], q["title"], q["score"]) for q in d["questions"]]))
 
-# 再造一个随机卷，演示比例抽题
-body = {"name": "演示试卷-随机抽题", "totalScore": 100, "count": 10,
-        "easyRatio": 5, "mediumRatio": 3, "hardRatio": 2}
-s, r = call("POST", "/api/paper/random", body)
-assert r.get("code") == 200, "随机造卷失败: %s" % r
-pid2 = r["data"]
-s, r = call("GET", "/api/paper/%s" % pid2)
-d2 = r["data"]
-dist = {lv: sum(1 for q in d2["questions"] if q["difficulty"] == lv) for lv in (1, 2, 3)}
-print("随机卷 ID:", pid2, "| 题数", len(d2["questions"]), "| 难度分布", dist,
-      "| 分值合计", sum(q["score"] for q in d2["questions"]))
 
-# 发布手工卷，供考试演示用（开考要求试卷已发布）
-call("PUT", "/api/paper/%s/publish" % pid)
-
-# 造一场已交卷的演示考试，老师能直接看到判卷结果和考试记录
+# ---------- 3. 考试：补一场已交卷的，保证记录页有数据 ----------
 s, r = call("POST", "/api/exam/start",
-            {"paperId": pid, "studentName": "演示考生", "durationMinutes": 60})
+            {"paperId": manual_id, "studentName": "演示考生", "durationMinutes": 60})
 if r.get("code") == 200:
     record_id = r["data"]
     answers = [{"questionId": q["questionId"], "studentAnswer": "A"}
@@ -91,4 +103,10 @@ if r.get("code") == 200:
         res = r["data"]
         print("演示考试: 记录ID=%d | 客观分=%d | 主观分=%d | 总分=%d" % (
             record_id, res["objectiveScore"], res["subjectiveScore"], res["totalScore"]))
-print("\n演示数据已就绪，明天打开 Knife4j 直接能看。")
+
+print("\n========== 演示参数速查表（照着填 Knife4j） ==========")
+print("① 手工组卷 questionId: %d 和 %d (各5分, totalScore=10)" % (qids[0], qids[1]))
+print("② 查试卷详情 id: 用①返回的试卷ID")
+print("③ 开始考试 paperId: %d (已发布)" % manual_id)
+print("④ 交卷 recordId: 用③返回的记录ID; questionId: %d 和 %d, studentAnswer 都填 A" % (qids[0], qids[1]))
+print("=====================================================")
