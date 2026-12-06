@@ -36,6 +36,18 @@ public class QuestionCategoryController {
         }
     }
 
+    @Operation(summary = "修改分类")
+    @PutMapping("/{id}")
+    public Result<Void> update(@PathVariable Long id, @RequestBody QuestionCategory category) {
+        try {
+            category.setId(id);
+            categoryService.updateCategory(category);
+            return Result.ok();
+        } catch (IllegalArgumentException e) {
+            return Result.fail(e.getMessage());
+        }
+    }
+
     @Operation(summary = "删除分类")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {

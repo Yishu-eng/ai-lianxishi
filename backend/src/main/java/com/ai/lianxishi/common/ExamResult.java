@@ -27,5 +27,7 @@ public class ExamResult {
         private Integer score;
         private Integer maxScore;
         private String comment;
+        /** 判卷引擎：ai / local */
+        private String engine;
     }
 }

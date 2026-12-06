@@ -1,5 +1,6 @@
 package com.ai.lianxishi.controller;
 
+import com.ai.lianxishi.common.RequireRole;
 import com.ai.lianxishi.common.Result;
 import com.ai.lianxishi.entity.Banner;
 import com.ai.lianxishi.service.BannerService;
@@ -26,14 +27,23 @@ public class BannerController {
         return Result.ok(bannerService.listActiveBanners());
     }
 
+    @Operation(summary = "管理端查询全部轮播图（含禁用）")
+    @GetMapping("/list")
+    @RequireRole("teacher")
+    public Result<List<Banner>> listAll() {
+        return Result.ok(bannerService.listAllBanners());
+    }
+
     @Operation(summary = "新增轮播图")
     @PostMapping
+    @RequireRole("teacher")
     public Result<Long> create(@RequestBody Banner banner) {
         return Result.ok(bannerService.createBanner(banner));
     }
 
     @Operation(summary = "更新轮播图")
     @PutMapping
+    @RequireRole("teacher")
     public Result<Void> update(@RequestBody Banner banner) {
         bannerService.updateBanner(banner);
         return Result.ok();
@@ -41,6 +51,7 @@ public class BannerController {
 
     @Operation(summary = "删除轮播图")
     @DeleteMapping("/{id}")
+    @RequireRole("teacher")
     public Result<Void> delete(@PathVariable Long id) {
         bannerService.deleteBanner(id);
         return Result.ok();

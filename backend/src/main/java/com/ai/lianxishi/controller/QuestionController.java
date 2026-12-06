@@ -32,6 +32,18 @@ public class QuestionController {
         return Result.ok(questionService.createQuestion(question));
     }
 
+    @Operation(summary = "修改题目")
+    @PutMapping("/{id}")
+    public Result<Void> update(@PathVariable Long id, @RequestBody Question question) {
+        try {
+            question.setId(id);
+            questionService.updateQuestion(question);
+            return Result.ok();
+        } catch (IllegalArgumentException e) {
+            return Result.fail(e.getMessage());
+        }
+    }
+
     @Operation(summary = "删除题目")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {

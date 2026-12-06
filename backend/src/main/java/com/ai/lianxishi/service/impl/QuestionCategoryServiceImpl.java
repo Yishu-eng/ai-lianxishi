@@ -66,6 +66,37 @@ public class QuestionCategoryServiceImpl extends ServiceImpl<QuestionCategoryMap
     }
 
     @Override
+    public void updateCategory(QuestionCategory category) {
+        if (category == null || category.getId() == null) {
+            throw new IllegalArgumentException("分类ID不能为空");
+        }
+        QuestionCategory exist = baseMapper.selectById(category.getId());
+        if (exist == null) {
+            throw new IllegalArgumentException("分类不存在: " + category.getId());
+        }
+        // 防止把父节点设为自己，或把祖先设成自己的后代形成环
+        int depth = 1;
+        Long parentId = category.getParentId();
+        while (parentId != null && parentId != 0L) {
+            if (parentId.equals(category.getId())) {
+                throw new IllegalArgumentException("不能将分类设置为自身或后代的子分类");
+            }
+            QuestionCategory parent = baseMapper.selectById(parentId);
+            if (parent == null) {
+                throw new IllegalArgumentException("父分类不存在: " + parentId);
+            }
+            depth++;
+            if (depth > MAX_DEPTH) {
+                throw new IllegalArgumentException("分类层级不能超过 " + MAX_DEPTH + " 级");
+            }
+            parentId = parent.getParentId();
+        }
+        category.setCreateTime(exist.getCreateTime());
+        category.setIsDeleted(exist.getIsDeleted());
+        baseMapper.updateById(category);
+    }
+
+    @Override
     public void deleteCategory(Long id) {
         // 存在子分类时不允许删除，避免出现孤儿节点
         Long childCount = baseMapper.selectCount(

@@ -49,6 +49,21 @@ public class QuestionServiceImpl extends ServiceImpl<QuestionMapper, Question> i
     }
 
     @Override
+    public void updateQuestion(Question question) {
+        if (question == null || question.getId() == null) {
+            throw new IllegalArgumentException("题目ID不能为空");
+        }
+        Question exist = baseMapper.selectById(question.getId());
+        if (exist == null) {
+            throw new IllegalArgumentException("题目不存在: " + question.getId());
+        }
+        // 创建时间与逻辑删除标记不允许被前端覆盖
+        question.setCreateTime(exist.getCreateTime());
+        question.setIsDeleted(exist.getIsDeleted());
+        baseMapper.updateById(question);
+    }
+
+    @Override
     public void deleteQuestion(Long id) {
         baseMapper.deleteById(id);
     }

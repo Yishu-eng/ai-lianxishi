@@ -13,6 +13,9 @@ public interface QuestionService extends IService<Question> {
     /** 新增题目 */
     Long createQuestion(Question question);
 
+    /** 修改题目 */
+    void updateQuestion(Question question);
+
     /** 删除题目 */
     void deleteQuestion(Long id);
 }

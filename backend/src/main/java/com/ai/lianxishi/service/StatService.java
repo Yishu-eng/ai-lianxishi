@@ -1,0 +1,18 @@
+package com.ai.lianxishi.service;
+
+import com.ai.lianxishi.common.HotQuestion;
+import com.ai.lianxishi.common.MasteryItem;
+import com.ai.lianxishi.common.StatItem;
+
+import java.util.List;
+import java.util.Map;
+
+public interface StatService {
+    List<StatItem> knowledgeDistribution();
+    List<StatItem> wrongDistribution();
+    List<MasteryItem> knowledgeMastery();
+    List<HotQuestion> hotQuestions(Integer limit);
+    List<Map<String, Object>> ranking(Integer limit);
+    Map<String, Object> overview();
+    List<StatItem> scoreTrend();
+}

@@ -1,5 +1,6 @@
 package com.ai.lianxishi.service.impl;
 
+import com.ai.lianxishi.common.AiGradeResult;
 import com.ai.lianxishi.common.BizException;
 import com.ai.lianxishi.common.ExamResult;
 import com.ai.lianxishi.common.ExamStartRequest;
@@ -14,6 +15,7 @@ import com.ai.lianxishi.mapper.ExamRecordMapper;
 import com.ai.lianxishi.mapper.PaperMapper;
 import com.ai.lianxishi.mapper.PaperQuestionMapper;
 import com.ai.lianxishi.mapper.QuestionMapper;
+import com.ai.lianxishi.service.AiGradingService;
 import com.ai.lianxishi.service.ExamService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -34,7 +36,7 @@ import java.util.Set;
 
 /**
  * 考试与自动判卷：开始考试、防重复开考、限时超时、事务交卷。
- * 判卷规则：1/2/3 客观题精确匹配；4 主观题按关键词命中比例评分，全程整数运算。
+ * 判卷规则：1/2/3 客观题精确匹配；4 主观题走 AI 语义判卷（大模型优先，本地语义降级），全程整数运算。
  */
 @Service
 public class ExamServiceImpl extends ServiceImpl<ExamRecordMapper, ExamRecord> implements ExamService {
@@ -43,13 +45,16 @@ public class ExamServiceImpl extends ServiceImpl<ExamRecordMapper, ExamRecord> i
     private final PaperQuestionMapper paperQuestionMapper;
     private final QuestionMapper questionMapper;
     private final ExamAnswerMapper examAnswerMapper;
+    private final AiGradingService aiGradingService;
 
     public ExamServiceImpl(PaperMapper paperMapper, PaperQuestionMapper paperQuestionMapper,
-                           QuestionMapper questionMapper, ExamAnswerMapper examAnswerMapper) {
+                           QuestionMapper questionMapper, ExamAnswerMapper examAnswerMapper,
+                           AiGradingService aiGradingService) {
         this.paperMapper = paperMapper;
         this.paperQuestionMapper = paperQuestionMapper;
         this.questionMapper = questionMapper;
         this.examAnswerMapper = examAnswerMapper;
+        this.aiGradingService = aiGradingService;
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -200,28 +205,23 @@ public class ExamServiceImpl extends ServiceImpl<ExamRecordMapper, ExamRecord> i
                 objectiveScore += score;
                 detail.setCorrect(correct);
                 detail.setScore(score);
-                detail.setComment(correct ? "客观题自动判分正确" : "客观题答案不匹配");
+                detail.setComment(correct ? "客观题答案精确匹配，判分正确" : "客观题答案不匹配");
+                detail.setEngine("rule");
                 row.setIsCorrect(correct ? 1 : 0);
                 row.setScore(score);
                 row.setAiComment(detail.getComment());
             } else {
-                // 主观题：标准答案按分隔符拆关键词，命中数 * 满分 / 总关键词数（整数除法）
-                String[] keywords = splitKeywords(q.getAnswer());
-                int matched = 0;
-                String upper = studentAnswer.toUpperCase();
-                for (String keyword : keywords) {
-                    if (StringUtils.hasText(keyword) && upper.contains(keyword.toUpperCase())) {
-                        matched++;
-                    }
-                }
-                int score = (keywords.length == 0) ? 0 : (maxScore * matched / keywords.length);
+                // 主观题：交给 AI 判卷服务（大模型语义判卷优先，失败自动降级本地语义判卷）
+                AiGradeResult ai = aiGradingService.grade(q, studentAnswer, maxScore);
+                int score = ai.getScore();
                 subjectiveScore += score;
-                detail.setCorrect(matched == keywords.length && keywords.length > 0);
+                detail.setCorrect(ai.getCorrect());
                 detail.setScore(score);
-                detail.setComment("主观题关键词命中 " + matched + "/" + keywords.length);
-                row.setIsCorrect(matched == keywords.length && keywords.length > 0 ? 1 : 0);
+                detail.setComment(ai.getComment());
+                detail.setEngine(ai.getEngine());
+                row.setIsCorrect(ai.getCorrect() ? 1 : 0);
                 row.setScore(score);
-                row.setAiComment(detail.getComment());
+                row.setAiComment(ai.getComment());
             }
             result.getDetails().add(detail);
             answerRows.add(row);
@@ -243,6 +243,7 @@ public class ExamServiceImpl extends ServiceImpl<ExamRecordMapper, ExamRecord> i
                 detail.setScore(0);
                 detail.setMaxScore(link.getScore());
                 detail.setComment("未作答");
+                detail.setEngine("rule");
                 result.getDetails().add(detail);
 
                 ExamAnswer row = new ExamAnswer();
@@ -262,9 +263,9 @@ public class ExamServiceImpl extends ServiceImpl<ExamRecordMapper, ExamRecord> i
         record.setSubjectiveScore(subjectiveScore);
         record.setStatus(timeout ? 2 : 1);
         if (timeout) {
-            record.setAiComment("超时提交，已按实际作答判卷");
+            record.setAiComment("超时提交，已按实际作答判卷（引擎：" + aiGradingService.engineName() + "）");
         } else {
-            record.setAiComment("自动判卷完成");
+            record.setAiComment("判卷完成，引擎：" + aiGradingService.engineName());
         }
         baseMapper.updateById(record);
         for (ExamAnswer row : answerRows) {
@@ -287,18 +288,4 @@ public class ExamServiceImpl extends ServiceImpl<ExamRecordMapper, ExamRecord> i
         return answer == null ? "" : answer.replaceAll("\\s+", "").toUpperCase();
     }
 
-    /** 主观题标准答案按中英文逗号/竖线/分号拆关键词 */
-    private static String[] splitKeywords(String answer) {
-        if (!StringUtils.hasText(answer)) {
-            return new String[0];
-        }
-        String[] parts = answer.split("[,，|;；]");
-        List<String> list = new ArrayList<>();
-        for (String part : parts) {
-            if (StringUtils.hasText(part.trim())) {
-                list.add(part.trim());
-            }
-        }
-        return list.toArray(new String[0]);
-    }
 }

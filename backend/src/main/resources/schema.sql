@@ -108,3 +108,20 @@ CREATE TABLE IF NOT EXISTS admin_user (
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     is_deleted TINYINT NOT NULL DEFAULT 0 COMMENT '逻辑删除'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='管理员表';
+
+-- 9. 系统用户表（学生端/老师端权限，SHA-256 密码哈希）
+CREATE TABLE IF NOT EXISTS sys_user (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+    username VARCHAR(50) NOT NULL UNIQUE COMMENT '登录账号',
+    password_hash VARCHAR(100) NOT NULL COMMENT '密码哈希 SHA-256(username:password)',
+    real_name VARCHAR(50) NOT NULL COMMENT '真实姓名',
+    role VARCHAR(20) NOT NULL DEFAULT 'student' COMMENT '角色 student-学生 teacher-老师',
+    student_no VARCHAR(50) COMMENT '学号',
+    class_name VARCHAR(100) COMMENT '班级',
+    status TINYINT NOT NULL DEFAULT 1 COMMENT '1-启用 0-禁用',
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    is_deleted TINYINT NOT NULL DEFAULT 0 COMMENT '逻辑删除'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='系统用户表';
+
+-- 演示账号：密码明文均为 123456，哈希=SHA256(username:123456)
+-- teacher/123456, student/123456

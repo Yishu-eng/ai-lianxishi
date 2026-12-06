@@ -5,6 +5,7 @@ import com.ai.lianxishi.common.ExamStartRequest;
 import com.ai.lianxishi.common.ExamSubmitRequest;
 import com.ai.lianxishi.common.Result;
 import com.ai.lianxishi.entity.ExamRecord;
+import com.ai.lianxishi.service.AiGradingService;
 import com.ai.lianxishi.service.ExamService;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
@@ -17,9 +18,17 @@ import org.springframework.web.bind.annotation.*;
 public class ExamController {
 
     private final ExamService examService;
+    private final AiGradingService aiGradingService;
 
-    public ExamController(ExamService examService) {
+    public ExamController(ExamService examService, AiGradingService aiGradingService) {
         this.examService = examService;
+        this.aiGradingService = aiGradingService;
+    }
+
+    @Operation(summary = "查询当前判卷引擎")
+    @GetMapping("/grading-engine")
+    public Result<String> gradingEngine() {
+        return Result.ok(aiGradingService.engineName());
     }
 
     @Operation(summary = "开始考试")

@@ -10,6 +10,9 @@ public interface BannerService extends IService<Banner> {
     /** 查询激活状态的轮播图（走缓存） */
     List<Banner> listActiveBanners();
 
+    /** 管理端查询全部轮播图（含禁用，不走缓存） */
+    List<Banner> listAllBanners();
+
     /** 新增轮播图，并清除缓存 */
     Long createBanner(Banner banner);
 

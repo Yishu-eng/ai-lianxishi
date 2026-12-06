@@ -44,6 +44,13 @@ public class BannerServiceImpl extends ServiceImpl<BannerMapper, Banner> impleme
     }
 
     @Override
+    public List<Banner> listAllBanners() {
+        LambdaQueryWrapper<Banner> wrapper = new LambdaQueryWrapper<>();
+        wrapper.orderByDesc(Banner::getCreateTime);
+        return baseMapper.selectList(wrapper);
+    }
+
+    @Override
     public Long createBanner(Banner banner) {
         baseMapper.insert(banner);
         evictCache();
