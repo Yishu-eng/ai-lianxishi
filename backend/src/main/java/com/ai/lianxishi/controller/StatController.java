@@ -47,4 +47,16 @@ public class StatController {
     @Operation(summary = "成绩趋势")
     @GetMapping("/score-trend")
     public Result<?> scoreTrend() { return Result.ok(statService.scoreTrend()); }
+
+    @Operation(summary = "难度维度分析（题目数+正确率）")
+    @GetMapping("/difficulty-analysis")
+    public Result<?> difficultyAnalysis() { return Result.ok(statService.difficultyAnalysis()); }
+
+    @Operation(summary = "题型维度分析（题目数+正确率）")
+    @GetMapping("/type-analysis")
+    public Result<?> typeAnalysis() { return Result.ok(statService.typeAnalysis()); }
+
+    @Operation(summary = "薄弱知识点诊断（正确率<60%）")
+    @GetMapping("/weak-knowledge")
+    public Result<?> weakKnowledge() { return Result.ok(statService.weakKnowledge()); }
 }

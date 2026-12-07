@@ -15,4 +15,7 @@ public interface StatService {
     List<Map<String, Object>> ranking(Integer limit);
     Map<String, Object> overview();
     List<StatItem> scoreTrend();
+    List<StatItem> difficultyAnalysis();
+    List<StatItem> typeAnalysis();
+    List<StatItem> weakKnowledge();
 }

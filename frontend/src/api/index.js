@@ -39,6 +39,9 @@ export const statKnowledgeMastery = () => request.get('/stat/knowledge-mastery')
 export const statHotQuestions = limit => request.get('/stat/hot-questions', { params: { limit } })
 export const statRanking = limit => request.get('/stat/ranking', { params: { limit } })
 export const statScoreTrend = () => request.get('/stat/score-trend')
+export const statDifficultyAnalysis = () => request.get('/stat/difficulty-analysis')
+export const statTypeAnalysis = () => request.get('/stat/type-analysis')
+export const statWeakKnowledge = () => request.get('/stat/weak-knowledge')
 
 // 用户管理
 export const userList = () => request.get('/user/list')

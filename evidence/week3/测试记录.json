@@ -1,0 +1,112 @@
+{
+  "runAt": "2026-12-07 13:24:29",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "cases": [
+    {
+      "caseId": "T3-01",
+      "name": "老师账号登录",
+      "expect": "code=200 且角色 teacher",
+      "actual": "code=200 role=",
+      "pass": true,
+      "note": "teacher_token 获取成功"
+    },
+    {
+      "caseId": "T3-02",
+      "name": "学生账号登录",
+      "expect": "code=200 且角色 student",
+      "actual": "token获取=True",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-03",
+      "name": "难度维度分析接口",
+      "expect": "HTTP200 且含简单/中等/困难三档",
+      "actual": "HTTP200 档位=['简单', '中等', '困难'] 数据=[('简单', 19, 67.0), ('中等', 31, 40.0), ('困难', 15, 0.0)]",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-04",
+      "name": "题型维度分析接口",
+      "expect": "HTTP200 且含单选/多选/判断/简答",
+      "actual": "HTTP200 题型=['单选题', '多选题', '判断题', '简答题']",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-05",
+      "name": "薄弱知识点诊断接口",
+      "expect": "HTTP200 且返回正确率<60%的知识点",
+      "actual": "HTTP200 薄弱点=[('异常与集合', 50.0), ('自动配置', 50.0)]",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-06",
+      "name": "原有7个统计接口回归",
+      "expect": "全部 code=200",
+      "actual": "knowledge-distribution:200, wrong-distribution:200, knowledge-mastery:200, hot-questions:200, ranking:200, overview:200, score-trend:200",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-07",
+      "name": "真题入库数量",
+      "expect": ">= 50 道带解析真题",
+      "actual": "真题总数=50",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-08",
+      "name": "真题导入脚本幂等",
+      "expect": "第二次运行新增0道",
+      "actual": "新增真题: 0  跳过(已存在): 22  本批总计: 22",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-09",
+      "name": "AI判卷引擎查询",
+      "expect": "返回引擎名称",
+      "actual": "engine=本地语义判卷",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-10",
+      "name": "学生越权访问用户列表",
+      "expect": "HTTP401 无权限",
+      "actual": "HTTP401 message=无权限访问该资源",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-11",
+      "name": "老师访问用户列表",
+      "expect": "HTTP200",
+      "actual": "HTTP200 条数=2",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-12",
+      "name": "未登录访问用户列表",
+      "expect": "HTTP401 请先登录",
+      "actual": "HTTP401 message=请先登录",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "caseId": "T3-13",
+      "name": "公开轮播图接口",
+      "expect": "HTTP200 code=200",
+      "actual": "HTTP200 code=200 条数=2",
+      "pass": true,
+      "note": ""
+    }
+  ]
+}

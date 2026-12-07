@@ -28,4 +28,7 @@ public class StatServiceImpl implements StatService {
     }
     @Override public Map<String, Object> overview() { return statMapper.overview(); }
     @Override public List<StatItem> scoreTrend() { return statMapper.scoreTrend(); }
+    @Override public List<StatItem> difficultyAnalysis() { return statMapper.difficultyAnalysis(); }
+    @Override public List<StatItem> typeAnalysis() { return statMapper.typeAnalysis(); }
+    @Override public List<StatItem> weakKnowledge() { return statMapper.weakKnowledge(); }
 }
