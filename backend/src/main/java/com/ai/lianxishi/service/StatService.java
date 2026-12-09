@@ -18,4 +18,6 @@ public interface StatService {
     List<StatItem> difficultyAnalysis();
     List<StatItem> typeAnalysis();
     List<StatItem> weakKnowledge();
+    /** 手动刷新统计缓存，返回清除的缓存条数 */
+    int refresh();
 }

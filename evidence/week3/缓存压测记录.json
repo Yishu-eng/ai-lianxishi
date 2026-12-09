@@ -1,0 +1,42 @@
+{
+  "runAt": "2026-12-09 16:52:42",
+  "dataScale": "50道真题 48条作答记录 11条已交卷考试",
+  "method": "冷缓存=每次查询前清缓存强制回源20次取平均；热缓存=连续命中30次取平均；Python perf_counter端到端计时",
+  "results": [
+    {
+      "path": "overview",
+      "coldMs": 47.21,
+      "hotMs": 16.74,
+      "improvementPct": 64.5,
+      "speedup": 2.8
+    },
+    {
+      "path": "difficulty-analysis",
+      "coldMs": 39.84,
+      "hotMs": 16.78,
+      "improvementPct": 57.9,
+      "speedup": 2.4
+    },
+    {
+      "path": "type-analysis",
+      "coldMs": 33.54,
+      "hotMs": 17.68,
+      "improvementPct": 47.3,
+      "speedup": 1.9
+    },
+    {
+      "path": "weak-knowledge",
+      "coldMs": 31.48,
+      "hotMs": 14.75,
+      "improvementPct": 53.1,
+      "speedup": 2.1
+    },
+    {
+      "path": "knowledge-mastery",
+      "coldMs": 29.5,
+      "hotMs": 7.55,
+      "improvementPct": 74.4,
+      "speedup": 3.9
+    }
+  ]
+}

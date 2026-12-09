@@ -59,4 +59,9 @@ public class StatController {
     @Operation(summary = "薄弱知识点诊断（正确率<60%）")
     @GetMapping("/weak-knowledge")
     public Result<?> weakKnowledge() { return Result.ok(statService.weakKnowledge()); }
+
+    @Operation(summary = "刷新统计缓存（仅老师）")
+    @RequireRole("teacher")
+    @PostMapping("/refresh")
+    public Result<?> refresh() { return Result.ok(statService.refresh()); }
 }

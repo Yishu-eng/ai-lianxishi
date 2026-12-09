@@ -1,0 +1,43 @@
+{
+  "runAt": "2026-12-09 16:53:31",
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    {
+      "caseId": "C3-01",
+      "name": "冷查询与缓存命中数据一致",
+      "expect": "10个接口冷热数据完全一致",
+      "actual": "difficulty-analysis:一致, type-analysis:一致, weak-knowledge:一致, overview:一致, knowledge-distribution:一致, wrong-distribution:一致, knowledge-mastery:一致, hot-questions:一致, ranking:一致, score-trend:一致",
+      "pass": true
+    },
+    {
+      "caseId": "C3-02",
+      "name": "缓存后中文名称完整",
+      "expect": "含简单/中等/困难且无乱码",
+      "actual": "['简单', '中等', '困难']",
+      "pass": true
+    },
+    {
+      "caseId": "C3-03",
+      "name": "缓存后数值类型正确",
+      "expect": "总览数字字段为整数",
+      "actual": "{'questionCount': 'int', 'answerCount': 'int', 'userCount': 'int'}",
+      "pass": true
+    },
+    {
+      "caseId": "C3-04",
+      "name": "老师手动刷新缓存",
+      "expect": "HTTP200 返回清除条数",
+      "actual": "HTTP200 清除3条",
+      "pass": true
+    },
+    {
+      "caseId": "C3-05",
+      "name": "学生刷新被拒",
+      "expect": "HTTP401 无权限",
+      "actual": "HTTP401 无权限访问该资源",
+      "pass": true
+    }
+  ]
+}
