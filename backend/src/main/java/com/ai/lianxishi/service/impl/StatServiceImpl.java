@@ -8,9 +8,9 @@ import com.ai.lianxishi.service.StatService;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
@@ -70,8 +70,14 @@ public class StatServiceImpl implements StatService {
 
     @Override
     public List<Map<String, Object>> ranking(Integer limit) {
+        return ranking(limit, "all");
+    }
+
+    @Override
+    public List<Map<String, Object>> ranking(Integer limit, String period) {
         int n = (limit == null || limit <= 0) ? 10 : limit;
-        return cached("ranking:" + n, () -> statMapper.ranking(n));
+        String p = (period == null || period.isBlank()) ? "all" : period;
+        return cached("ranking:" + n + ":" + p, () -> statMapper.ranking(n, p));
     }
 
     @Override
@@ -99,21 +105,14 @@ public class StatServiceImpl implements StatService {
         return cached("weak-knowledge", statMapper::weakKnowledge);
     }
 
-    /** 手动刷新：清除所有统计缓存，下次查询立即回源查库 */
+    /** 手动刷新：清除所有统计缓存（含不同 limit/period 组合），下次查询立即回源查库 */
     @Override
     public int refresh() {
-        String[] keys = {
-                "knowledge-distribution", "wrong-distribution", "knowledge-mastery",
-                "hot-questions:10", "ranking:10", "overview", "score-trend",
-                "difficulty-analysis", "type-analysis", "weak-knowledge"
-        };
-        int count = 0;
-        for (String k : Arrays.asList(keys)) {
-            Boolean deleted = redisTemplate.delete(CACHE_PREFIX + k);
-            if (Boolean.TRUE.equals(deleted)) {
-                count++;
-            }
+        Set<String> keys = redisTemplate.keys(CACHE_PREFIX + "*");
+        if (keys == null || keys.isEmpty()) {
+            return 0;
         }
-        return count;
+        Long deleted = redisTemplate.delete(keys);
+        return deleted == null ? 0 : deleted.intValue();
     }
 }

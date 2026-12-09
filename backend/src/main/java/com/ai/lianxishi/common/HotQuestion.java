@@ -12,4 +12,7 @@ public class HotQuestion implements Serializable {
     private Integer answerCount;   // 作答次数
     private Integer correctCount;  // 答对次数
     private Integer correctRate;   // 正确率百分比
+    private Integer type;          // 题型
+    private Integer difficulty;    // 难度
+    private String reason;         // 推荐理由
 }

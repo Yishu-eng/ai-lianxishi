@@ -2,8 +2,13 @@
   <div>
     <div class="page-card" style="padding:0">
       <div class="gradient-header" style="border-radius:12px 12px 0 0;margin:0">
-        <h2 style="margin:0 0 6px">学情统计分析</h2>
-        <p style="margin:0;opacity:.85">基于真实考试作答数据，洞察知识点掌握情况</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <h2 style="margin:0 0 6px">学情统计分析</h2>
+            <p style="margin:0;opacity:.85">基于真实考试作答数据，洞察知识点掌握情况</p>
+          </div>
+          <el-button v-if="userStore.isTeacher" size="small" @click="refreshStats">刷新统计缓存</el-button>
+        </div>
       </div>
     </div>
 
@@ -92,18 +97,29 @@
 
 <script setup>
 import { ref, onMounted, nextTick } from 'vue'
+import { ElMessage } from 'element-plus'
 import * as echarts from 'echarts'
+import { useUserStore } from '../stores/user'
 import {
   statKnowledgeDistribution, statWrongDistribution,
   statKnowledgeMastery, statHotQuestions, categoryTree,
-  statDifficultyAnalysis, statTypeAnalysis, statWeakKnowledge
+  statDifficultyAnalysis, statTypeAnalysis, statWeakKnowledge, statRefresh
 } from '../api'
 
+const userStore = useUserStore()
 const pieRef = ref(), wrongRef = ref(), radarRef = ref(), treeRef = ref()
 const difficultyRef = ref(), typeRef = ref()
 const hotQuestions = ref([])
 const weakList = ref([])
 const charts = []
+
+async function refreshStats() {
+  try {
+    const r = await statRefresh()
+    ElMessage.success(`已刷新 ${r.data} 条统计缓存`)
+    location.reload()
+  } catch (e) { /* 拦截器已提示 */ }
+}
 
 onMounted(async () => {
   const [dist, wrong, mastery, hot, tree, difficulty, type, weak] = await Promise.all([

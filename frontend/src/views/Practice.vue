@@ -47,6 +47,7 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { questionList, categoryTree } from '../api'
 
 const questions=ref([]), tree=ref([]), categoryId=ref(null), difficulty=ref(null), showAnswer=ref(false)
@@ -63,7 +64,18 @@ async function load(){
   showAnswer.value=false
   Object.keys(answers).forEach(k=>delete answers[k])
 }
-onMounted(async()=>{ tree.value=(await categoryTree()).data||[]; await load() })
+const route = useRoute()
+onMounted(async()=>{
+  tree.value=(await categoryTree()).data||[]
+  const knowledge = route.query.knowledge
+  const difficultyQuery = route.query.difficulty
+  if (knowledge) {
+    const hit = flatCats.value.find(c => c.label === knowledge || c.label.endsWith(' / ' + knowledge))
+    if (hit) categoryId.value = hit.id
+  }
+  if (difficultyQuery) difficulty.value = Number(difficultyQuery)
+  await load()
+})
 </script>
 
 <style scoped>

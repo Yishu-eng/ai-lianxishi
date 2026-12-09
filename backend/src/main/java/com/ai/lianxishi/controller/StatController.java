@@ -34,10 +34,11 @@ public class StatController {
         return Result.ok(statService.hotQuestions(limit));
     }
 
-    @Operation(summary = "考试排行榜")
+    @Operation(summary = "考试排行榜（支持 all/week/month）")
     @GetMapping("/ranking")
-    public Result<?> ranking(@RequestParam(required = false) Integer limit) {
-        return Result.ok(statService.ranking(limit));
+    public Result<?> ranking(@RequestParam(required = false) Integer limit,
+                             @RequestParam(required = false) String period) {
+        return Result.ok(statService.ranking(limit, period));
     }
 
     @Operation(summary = "数据总览")

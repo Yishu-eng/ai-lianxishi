@@ -13,6 +13,8 @@ public interface StatService {
     List<MasteryItem> knowledgeMastery();
     List<HotQuestion> hotQuestions(Integer limit);
     List<Map<String, Object>> ranking(Integer limit);
+    /** 排行榜：period 支持 all/week/month */
+    List<Map<String, Object>> ranking(Integer limit, String period);
     Map<String, Object> overview();
     List<StatItem> scoreTrend();
     List<StatItem> difficultyAnalysis();

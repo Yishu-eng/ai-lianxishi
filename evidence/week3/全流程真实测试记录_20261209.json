@@ -1,0 +1,371 @@
+{
+  "testDate": "2026-12-09",
+  "startTime": "17:21:20",
+  "elapsedSeconds": 0.89,
+  "paperId": 52,
+  "recordId": 27,
+  "studentName": "李同学",
+  "examScore": 40,
+  "steps": [
+    {
+      "step": 1,
+      "name": "老师登录",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "王老师"
+    },
+    {
+      "step": 2,
+      "name": "学生登录",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "李同学"
+    },
+    {
+      "step": 3,
+      "name": "老师随机组卷",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "paperId=52"
+    },
+    {
+      "step": 4,
+      "name": "试卷发布",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "success"
+    },
+    {
+      "step": 5,
+      "name": "试卷详情",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "题目数=10"
+    },
+    {
+      "step": 6,
+      "name": "学生开考",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "recordId=27"
+    },
+    {
+      "step": 7,
+      "name": "交卷自动判卷",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "总分=40 明细=10"
+    },
+    {
+      "step": 8,
+      "name": "判卷引擎",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "engine=['local', 'rule']"
+    },
+    {
+      "step": 9,
+      "name": "错题本概览",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": {
+        "total": 6,
+        "unmastered": 6,
+        "mastered": 0,
+        "knowledgeCount": 5
+      }
+    },
+    {
+      "step": 10,
+      "name": "错题知识点分布",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": [
+        {
+          "name": "事务与锁",
+          "value": 2,
+          "rate": null
+        },
+        {
+          "name": "状态管理",
+          "value": 1,
+          "rate": null
+        },
+        {
+          "name": "SQL 查询",
+          "value": 1,
+          "rate": null
+        },
+        {
+          "name": "组件与路由",
+          "value": 1,
+          "rate": null
+        },
+        {
+          "name": "事务管理",
+          "value": 1,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "name": "错题分页列表",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "total=6 本页=5"
+    },
+    {
+      "step": 12,
+      "name": "错题按知识点筛选",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "knowledge=事务与锁 total=2"
+    },
+    {
+      "step": 13,
+      "name": "知识点分布（仅叶子）",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "知识点数=12"
+    },
+    {
+      "step": 14,
+      "name": "知识点掌握度",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": [
+        {
+          "knowledge": "RESTful 接口",
+          "total": 1,
+          "correct": 0,
+          "wrong": 1,
+          "mastery": 0,
+          "lastTime": "2026-12-04 15:08"
+        },
+        {
+          "knowledge": "事务管理",
+          "total": 2,
+          "correct": 0,
+          "wrong": 2,
+          "mastery": 0,
+          "lastTime": "2026-12-09 17:21"
+        },
+        {
+          "knowledge": "SQL 查询",
+          "total": 2,
+          "correct": 0,
+          "wrong": 2,
+          "mastery": 0,
+          "lastTime": "2026-12-09 17:21"
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "name": "热门题目推荐",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": [
+        {
+          "questionId": 355,
+          "title": "演示题-简单-02",
+          "knowledge": "面向对象",
+          "answerCount": 7,
+          "correctCount": 6,
+          "correctRate": 86,
+          "type": 1,
+          "difficulty": 1,
+          "reason": "高频作答，重点掌握"
+        },
+        {
+          "questionId": 356,
+          "title": "演示题-简单-03",
+          "knowledge": "异常与集合",
+          "answerCount": 6,
+          "correctCount": 3,
+          "correctRate": 50,
+          "type": 1,
+          "difficulty": 1,
+          "reason": "高频易错，优先巩固"
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "name": "薄弱知识点诊断",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "数量=5"
+    },
+    {
+      "step": 17,
+      "name": "排行榜总榜",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "上榜考生=['c', '李同学', '演示考生', 'AI判卷验证考生', 'A', '成功演示考生']"
+    },
+    {
+      "step": 18,
+      "name": "排行榜-week",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "人数=6"
+    },
+    {
+      "step": 19,
+      "name": "排行榜-month",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "人数=6"
+    },
+    {
+      "step": 20,
+      "name": "学生禁止刷新统计",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "无权限访问该资源"
+    },
+    {
+      "step": 21,
+      "name": "老师刷新统计缓存",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": "清除缓存=10"
+    },
+    {
+      "step": 22,
+      "name": "数据总览",
+      "ok": true,
+      "time": "17:21:20",
+      "detail": {
+        "questionCount": 97,
+        "answerCount": 58,
+        "userCount": 2,
+        "avgScore": 33,
+        "paperCount": 29,
+        "examCount": 12
+      }
+    }
+  ],
+  "keyData": {
+    "wrongSummary": {
+      "total": 6,
+      "unmastered": 6,
+      "mastered": 0,
+      "knowledgeCount": 5
+    },
+    "wrongDistributionTop5": [
+      {
+        "name": "事务与锁",
+        "value": 2,
+        "rate": null
+      },
+      {
+        "name": "状态管理",
+        "value": 1,
+        "rate": null
+      },
+      {
+        "name": "SQL 查询",
+        "value": 1,
+        "rate": null
+      },
+      {
+        "name": "组件与路由",
+        "value": 1,
+        "rate": null
+      },
+      {
+        "name": "事务管理",
+        "value": 1,
+        "rate": null
+      }
+    ],
+    "wrongFirstPage": [
+      {
+        "questionId": 494,
+        "title": "【真题】请简述脏读、不可重复读与幻读的区别。",
+        "type": 4,
+        "difficulty": 3,
+        "optionsJson": "[]",
+        "correctAnswer": "脏读读到未提交数据；不可重复读是同一事务两次读同一行结果不同；幻读是两次查询行数不同",
+        "analysis": "脏读：读到其他事务尚未提交的数据；不可重复读：同一事务内两次读同一行，因其他事务 UPDATE 提交而结果不同；幻读：同一事务内两次范围查询，因其他事务 INSERT 提交而行数不同。",
+        "knowledge": "事务与锁",
+        "studentAnswer": "回答不完整，缺少关键要点",
+        "wrongCount": 1,
+        "lastCorrect": 0,
+        "lastAnswerTime": "2026-12-09 17:21"
+      },
+      {
+        "questionId": 433,
+        "title": "【真题】请说明 @Transactional 在什么情况下会失效。",
+        "type": 4,
+        "difficulty": 3,
+        "optionsJson": "[]",
+        "correctAnswer": "同类内部方法调用未经代理，非public方法，异常被catch未抛出，受检异常默认不回滚，类未被Spring容器管理",
+        "analysis": "事务基于 AOP 代理实现，只有通过代理对象调用且方法为 public 时才生效；异常被吞掉或为受检异常时默认不触发回滚。",
+        "knowledge": "事务管理",
+        "studentAnswer": "回答不完整，缺少关键要点",
+        "wrongCount": 1,
+        "lastCorrect": 0,
+        "lastAnswerTime": "2026-12-09 17:21"
+      },
+      {
+        "questionId": 463,
+        "title": "【真题】事务 ACID 特性中，D 代表的是？",
+        "type": 1,
+        "difficulty": 2,
+        "optionsJson": "[{\"key\": \"A\", \"text\": \"原子性\"}, {\"key\": \"B\", \"text\": \"一致性\"}, {\"key\": \"C\", \"text\": \"隔离性\"}, {\"key\": \"D\", \"text\": \"持久性\"}]",
+        "correctAnswer": "D",
+        "analysis": "Durability 持久性指事务提交后对数据的改变是永久的，即使系统故障也不丢失。",
+        "knowledge": "事务与锁",
+        "studentAnswer": "A",
+        "wrongCount": 1,
+        "lastCorrect": 0,
+        "lastAnswerTime": "2026-12-09 17:21"
+      }
+    ],
+    "knowledgeDistributionCount": 12,
+    "hotQuestionsTop2": [
+      {
+        "questionId": 355,
+        "title": "演示题-简单-02",
+        "knowledge": "面向对象",
+        "answerCount": 7,
+        "correctCount": 6,
+        "correctRate": 86,
+        "type": 1,
+        "difficulty": 1,
+        "reason": "高频作答，重点掌握"
+      },
+      {
+        "questionId": 356,
+        "title": "演示题-简单-03",
+        "knowledge": "异常与集合",
+        "answerCount": 6,
+        "correctCount": 3,
+        "correctRate": 50,
+        "type": 1,
+        "difficulty": 1,
+        "reason": "高频易错，优先巩固"
+      }
+    ],
+    "rankingNames": [
+      "c",
+      "李同学",
+      "演示考生",
+      "AI判卷验证考生",
+      "A",
+      "成功演示考生"
+    ],
+    "overview": {
+      "questionCount": 97,
+      "answerCount": 58,
+      "userCount": 2,
+      "avgScore": 33,
+      "paperCount": 29,
+      "examCount": 12
+    }
+  }
+}

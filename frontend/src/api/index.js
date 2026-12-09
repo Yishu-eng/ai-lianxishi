@@ -37,11 +37,17 @@ export const statKnowledgeDistribution = () => request.get('/stat/knowledge-dist
 export const statWrongDistribution = () => request.get('/stat/wrong-distribution')
 export const statKnowledgeMastery = () => request.get('/stat/knowledge-mastery')
 export const statHotQuestions = limit => request.get('/stat/hot-questions', { params: { limit } })
-export const statRanking = limit => request.get('/stat/ranking', { params: { limit } })
+export const statRanking = (limit, period) => request.get('/stat/ranking', { params: { limit, period } })
 export const statScoreTrend = () => request.get('/stat/score-trend')
 export const statDifficultyAnalysis = () => request.get('/stat/difficulty-analysis')
 export const statTypeAnalysis = () => request.get('/stat/type-analysis')
 export const statWeakKnowledge = () => request.get('/stat/weak-knowledge')
+export const statRefresh = () => request.post('/stat/refresh')
+
+// 错题本
+export const wrongBookQuestions = params => request.get('/wrong-book/questions', { params })
+export const wrongBookSummary = () => request.get('/wrong-book/summary')
+export const wrongBookDistribution = () => request.get('/wrong-book/distribution')
 
 // 用户管理
 export const userList = () => request.get('/user/list')
