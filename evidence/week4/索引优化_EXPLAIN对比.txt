@@ -1,0 +1,11 @@
+exam_answer 索引优化执行计划对比（2026-12-14）
+SQL: SELECT c.name,COUNT(*) FROM exam_answer ea JOIN question q ON ea.question_id=q.id AND q.is_deleted=0 LEFT JOIN question_category c ON q.category_id=c.id WHERE ea.is_correct=0 GROUP BY c.name
+
+=== 优化前（exam_answer 仅有 idx_record）===
+ea  type=ALL  possible_keys=NULL  key=NULL  rows=138  Extra=Using where; Using temporary
+
+=== 优化后（新增 idx_question(question_id) 与 idx_correct(is_correct)）===
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	ea	NULL	ref	idx_question,idx_correct	idx_correct	2	const	59	100.00	Using temporary
+1	SIMPLE	q	NULL	eq_ref	PRIMARY	PRIMARY	8	ai_lianxishi.ea.question_id	1	10.00	Using where
+1	SIMPLE	c	NULL	eq_ref	PRIMARY	PRIMARY	8	ai_lianxishi.q.category_id	1	100.00	NULL

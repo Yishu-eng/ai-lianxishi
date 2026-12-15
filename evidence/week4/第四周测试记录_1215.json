@@ -1,0 +1,253 @@
+{
+  "summary": {
+    "date": "2026-12-15 15:53:12",
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "bankTotal": 156,
+    "realQuestions": 141,
+    "multiEasy": 11,
+    "judgeHard": 7,
+    "shortEasy": 8,
+    "shortMid": 8,
+    "indexOptimization": "exam_record加idx_status_submit(status,submit_time)、sys_user加idx_real_name；EXPLAIN r表ALL->range，扫描行19->6(-68%)"
+  },
+  "cases": [
+    {
+      "caseId": "W4B-01",
+      "name": "教师登录",
+      "expect": "code=200且返回token",
+      "actual": 200,
+      "pass": true,
+      "note": "",
+      "time": "15:53:11"
+    },
+    {
+      "caseId": "W4B-02",
+      "name": "学生登录",
+      "expect": "code=200且返回token",
+      "actual": 200,
+      "pass": true,
+      "note": "",
+      "time": "15:53:11"
+    },
+    {
+      "caseId": "W4B-03",
+      "name": "真题总量（第六批导入后）",
+      "expect": "真题>=141道",
+      "actual": 141,
+      "pass": true,
+      "note": "",
+      "time": "15:53:11"
+    },
+    {
+      "caseId": "W4B-04",
+      "name": "多选简单题数量",
+      "expect": ">=11道",
+      "actual": 11,
+      "pass": true,
+      "note": "",
+      "time": "15:53:11"
+    },
+    {
+      "caseId": "W4B-05",
+      "name": "判断困难题数量",
+      "expect": ">=7道",
+      "actual": 7,
+      "pass": true,
+      "note": "",
+      "time": "15:53:11"
+    },
+    {
+      "caseId": "W4B-06",
+      "name": "简答简单题数量",
+      "expect": ">=8道",
+      "actual": 8,
+      "pass": true,
+      "note": "",
+      "time": "15:53:11"
+    },
+    {
+      "caseId": "W4B-07",
+      "name": "简答中等题数量",
+      "expect": ">=8道",
+      "actual": 8,
+      "pass": true,
+      "note": "",
+      "time": "15:53:11"
+    },
+    {
+      "caseId": "W4B-8",
+      "name": "排行榜-all（索引优化后）",
+      "expect": "code=200且返回列表",
+      "actual": "code=200 条数=10",
+      "pass": true,
+      "note": "",
+      "time": "15:53:11"
+    },
+    {
+      "caseId": "W4B-9",
+      "name": "排行榜-week（索引优化后）",
+      "expect": "code=200且返回列表",
+      "actual": "code=200 条数=5",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-10",
+      "name": "排行榜-month（索引优化后）",
+      "expect": "code=200且返回列表",
+      "actual": "code=200 条数=10",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-11",
+      "name": "排行榜平均分降序",
+      "expect": "平均值非递增",
+      "actual": [
+        90,
+        65,
+        50,
+        40,
+        40,
+        20,
+        20,
+        15,
+        12,
+        10
+      ],
+      "pass": true,
+      "note": "共10名考生",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-12",
+      "name": "知识点分布（回归）",
+      "expect": "code=200且非空列表",
+      "actual": "code=200 条数=12",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-13",
+      "name": "错题分布（回归）",
+      "expect": "code=200且非空列表",
+      "actual": "code=200 条数=12",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-14",
+      "name": "掌握度（回归）",
+      "expect": "code=200且非空列表",
+      "actual": "code=200 条数=12",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-15",
+      "name": "热门题（回归）",
+      "expect": "code=200且非空列表",
+      "actual": "code=200 条数=10",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-16",
+      "name": "难度分析（回归）",
+      "expect": "code=200且非空列表",
+      "actual": "code=200 条数=3",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-17",
+      "name": "题型分析（回归）",
+      "expect": "code=200且非空列表",
+      "actual": "code=200 条数=4",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-18",
+      "name": "薄弱诊断（回归）",
+      "expect": "code=200且非空列表",
+      "actual": "code=200 条数=4",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-19",
+      "name": "掌握趋势（回归）",
+      "expect": "code=200且非空列表",
+      "actual": "code=200 条数=12",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-20",
+      "name": "数据总览（回归）",
+      "expect": "code=200且返回对象",
+      "actual": "code=200 字段=['questionCount', 'answerCount', 'userCount', 'avgScore', 'paperCount', 'examCount']",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-21",
+      "name": "错题本概览",
+      "expect": "code=200且返回对象",
+      "actual": "code=200",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-22",
+      "name": "复习优先级清单",
+      "expect": "code=200且返回列表",
+      "actual": "code=200 条数=5",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-23",
+      "name": "学生刷新统计被拒",
+      "expect": "HTTP 401",
+      "actual": "HTTP 401",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-24",
+      "name": "老师刷新统计成功",
+      "expect": "code=200",
+      "actual": 200,
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    },
+    {
+      "caseId": "W4B-25",
+      "name": "错题本未登录被拒",
+      "expect": "HTTP 401",
+      "actual": "HTTP 401",
+      "pass": true,
+      "note": "",
+      "time": "15:53:12"
+    }
+  ]
+}

@@ -42,12 +42,14 @@ export const statScoreTrend = () => request.get('/stat/score-trend')
 export const statDifficultyAnalysis = () => request.get('/stat/difficulty-analysis')
 export const statTypeAnalysis = () => request.get('/stat/type-analysis')
 export const statWeakKnowledge = () => request.get('/stat/weak-knowledge')
+export const statMasteryTrend = () => request.get('/stat/mastery-trend')
 export const statRefresh = () => request.post('/stat/refresh')
 
 // 错题本
 export const wrongBookQuestions = params => request.get('/wrong-book/questions', { params })
-export const wrongBookSummary = () => request.get('/wrong-book/summary')
-export const wrongBookDistribution = () => request.get('/wrong-book/distribution')
+export const wrongBookSummary = params => request.get('/wrong-book/summary', { params })
+export const wrongBookDistribution = params => request.get('/wrong-book/distribution', { params })
+export const wrongBookPriority = params => request.get('/wrong-book/priority', { params })
 
 // 用户管理
 export const userList = () => request.get('/user/list')

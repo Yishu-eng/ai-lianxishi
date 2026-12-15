@@ -83,7 +83,8 @@ CREATE TABLE IF NOT EXISTS exam_record (
     status TINYINT NOT NULL DEFAULT 0 COMMENT '状态 0-进行中 1-已提交',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     INDEX idx_paper (paper_id),
-    INDEX idx_student (student_name)
+    INDEX idx_student (student_name),
+    INDEX idx_status_submit (status, submit_time)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='考试记录表';
 
 -- 7. 答题明细表
@@ -96,7 +97,9 @@ CREATE TABLE IF NOT EXISTS exam_answer (
     is_correct TINYINT DEFAULT 0 COMMENT '是否正确 1-是',
     score INT DEFAULT 0 COMMENT '得分',
     ai_comment TEXT COMMENT 'AI 点评（主观题）',
-    INDEX idx_record (record_id)
+    INDEX idx_record (record_id),
+    INDEX idx_question (question_id),
+    INDEX idx_correct (is_correct)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='答题明细表';
 
 -- 8. 管理员表
@@ -120,7 +123,8 @@ CREATE TABLE IF NOT EXISTS sys_user (
     class_name VARCHAR(100) COMMENT '班级',
     status TINYINT NOT NULL DEFAULT 1 COMMENT '1-启用 0-禁用',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    is_deleted TINYINT NOT NULL DEFAULT 0 COMMENT '逻辑删除'
+    is_deleted TINYINT NOT NULL DEFAULT 0 COMMENT '逻辑删除',
+    INDEX idx_real_name (real_name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='系统用户表';
 
 -- 演示账号：密码明文均为 123456，哈希=SHA256(username:123456)

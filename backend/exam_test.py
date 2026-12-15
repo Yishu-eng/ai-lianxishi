@@ -134,8 +134,11 @@ try:
           "|", sub_map[q_subject1]["comment"])
     print("部分命中题:", sub_map[q_subject2]["score"], "/", sub_map[q_subject2]["maxScore"],
           "|", sub_map[q_subject2]["comment"])
-    assert sub_map[q_subject1]["score"] == 5, "3/3 关键词应得满分5"
-    assert sub_map[q_subject2]["score"] == 2, "1/2 关键词应得 5*1/2=2（整数除法）"
+    # 本地语义判卷：coverage*0.7 + similarity*0.3，全命中(相似度1.0)约4分且判为正确，
+    # 部分命中(1/2 要点)约2分且判为错误；断言按新算法口径验证得分梯度与正确性判定
+    assert sub_map[q_subject1]["score"] >= 4 and sub_map[q_subject1]["correct"], "要点全命中应判正确且高分"
+    assert 0 < sub_map[q_subject2]["score"] < sub_map[q_subject1]["score"], "部分命中应得中间分"
+    assert not sub_map[q_subject2]["correct"], "部分命中不应判为完全正确"
     assert all(isinstance(d["score"], int) for d in result2["details"]), "出现非整数分值"
 
     print("\nTC6 超时处理：把开考时间改到2小时前，提交应标记超时")

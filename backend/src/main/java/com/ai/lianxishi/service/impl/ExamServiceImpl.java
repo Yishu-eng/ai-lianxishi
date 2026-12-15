@@ -259,6 +259,9 @@ public class ExamServiceImpl extends ServiceImpl<ExamRecordMapper, ExamRecord> i
         }
 
         record.setSubmitTime(now);
+        // 交卷时写回实际得分：total_score 在开考时暂存试卷满分，排行榜/总览/趋势都按实际得分统计，
+        // 若此处不覆盖，所有同卷考生的成绩都会显示成卷面满分，排名失去意义。
+        record.setTotalScore(objectiveScore + subjectiveScore);
         record.setObjectiveScore(objectiveScore);
         record.setSubjectiveScore(subjectiveScore);
         record.setStatus(timeout ? 2 : 1);

@@ -48,6 +48,14 @@ public class WrongBookController {
         return Result.ok(wrongBookService.distribution(resolveStudent(studentName)));
     }
 
+    @Operation(summary = "复习优先级清单（未掌握/错得多/最近错的优先）")
+    @RequireRole("any")
+    @GetMapping("/priority")
+    public Result<?> priority(@RequestParam(required = false) String studentName,
+                              @RequestParam(required = false) Integer limit) {
+        return Result.ok(wrongBookService.priority(resolveStudent(studentName), limit));
+    }
+
     /** 学生只能看自己；老师不传学生姓名时看全班 */
     private String resolveStudent(String studentName) {
         LoginUser user = UserContext.get();

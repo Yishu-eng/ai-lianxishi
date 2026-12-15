@@ -1,0 +1,16 @@
+排行榜查询链路索引优化 EXPLAIN 对比（2026-12-15）
+SQL: SELECT r.student_name,COUNT(*),ROUND(AVG(r.total_score)) FROM exam_record r LEFT JOIN sys_user u ON u.real_name=r.student_name AND u.is_deleted=0 AND u.role='student' WHERE r.status IN(1,2) AND r.submit_time>=DATE_SUB(NOW(),INTERVAL 7 DAY) GROUP BY r.student_name,u.class_name ORDER BY avg DESC
+
+=== 优化前 ===
+r: type=ALL  possible_keys=NULL       key=NULL              rows=19  Extra=Using where; Using temporary; Using filesort
+u: type=ALL  possible_keys=NULL       key=NULL              rows=2   Extra=Using where; Using join buffer (hash join)
+
+=== 优化后（exam_record 加 idx_status_submit(status,submit_time)；sys_user 加 idx_real_name(real_name)）===
+r: type=range possible_keys=idx_status_submit key=idx_status_submit rows=6   Extra=Using index condition; Using temporary; Using filesort
+u: type=ALL  possible_keys=idx_real_name     key=NULL              rows=2   Extra=Using where; Using join buffer (hash join)
+
+=== 结论 ===
+1. exam_record 由全表扫描 ALL 变为区间扫描 range，命中新复合索引 idx_status_submit，估算扫描行由 19 降至 6（约 -68%），status 与 submit_time 两个过滤条件由索引承担。
+2. GROUP BY/ORDER BY 的 Using temporary、Using filesort 仍存在：这是聚合排序本身所需，索引未消除，属预期行为，不作消除声称。
+3. sys_user 仍有 idx_real_name 可用但优化器选择 ALL：该表仅 2 行，优化器判定全表扫描代价更低，属正常选择；索引已建立，数据量增长后可被选用。
+4. idx_real_name 与 idx_status_submit 已同步写入 schema.sql，新建库自动具备。

@@ -114,4 +114,21 @@ public interface StatMapper {
             "LEFT JOIN question_category c ON q.category_id = c.id AND c.is_deleted = 0 " +
             "GROUP BY c.id, c.name HAVING COUNT(*) >= 2 AND rate < 60 ORDER BY rate ASC")
     List<StatItem> weakKnowledge();
+
+    /** 知识点掌握趋势：按作答时间把每个知识点的作答分前后两半，对比正确率识别进步/退步；只统计作答>=4次的知识点 */
+    @Select("SELECT knowledge, earlyRate, recentRate, (recentRate - earlyRate) AS delta, total FROM ( " +
+            "SELECT knowledge, " +
+            "ROUND(SUM(CASE WHEN replyNo <= half AND isCorrect = 1 THEN 1 ELSE 0 END) * 100.0 / SUM(CASE WHEN replyNo <= half THEN 1 ELSE 0 END)) AS earlyRate, " +
+            "ROUND(SUM(CASE WHEN replyNo > half AND isCorrect = 1 THEN 1 ELSE 0 END) * 100.0 / SUM(CASE WHEN replyNo > half THEN 1 ELSE 0 END)) AS recentRate, " +
+            "COUNT(*) AS total " +
+            "FROM ( " +
+            "SELECT COALESCE(c.name, '未分类') AS knowledge, ea.is_correct AS isCorrect, " +
+            "ROW_NUMBER() OVER (PARTITION BY c.id ORDER BY er.submit_time, ea.id) AS replyNo, " +
+            "FLOOR(COUNT(*) OVER (PARTITION BY c.id) / 2) AS half " +
+            "FROM exam_answer ea JOIN question q ON ea.question_id = q.id AND q.is_deleted = 0 " +
+            "JOIN exam_record er ON er.id = ea.record_id AND er.status IN (1,2) " +
+            "LEFT JOIN question_category c ON q.category_id = c.id AND c.is_deleted = 0 " +
+            ") t GROUP BY knowledge, half HAVING COUNT(*) >= 4 AND half >= 2 " +
+            ") x ORDER BY delta ASC")
+    List<Map<String, Object>> masteryTrend();
 }

@@ -138,9 +138,9 @@ try:
     assert sum(q["score"] for q in qs) == 101
     assert all(isinstance(q["score"], int) for q in qs), "出现非整数分值"
 
-    print("\nTC6 题库不足拦截：要抽 60 题（简单题需 30 道，实际仅 10 道）")
-    body = {"name": "测试试卷-题量不足", "totalScore": 300, "count": 60,
-            "easyRatio": 5, "mediumRatio": 3, "hardRatio": 2}
+    print("\nTC6 题库不足拦截：要抽 200 题全为简单题（题库简单题仅 30 道，必然不足）")
+    body = {"name": "测试试卷-题量不足", "totalScore": 1000, "count": 200,
+            "easyRatio": 10, "mediumRatio": 0, "hardRatio": 0}
     s, r = call("POST", "/api/paper/random", body)
     print("HTTP", s, "| code", r.get("code"), "| message", r.get("message"))
     assert r.get("code") != 200 and "不足" in r.get("message", "")

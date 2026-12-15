@@ -12,4 +12,6 @@ public interface WrongBookService {
                                        Integer difficulty, String keyword, Integer pageNum, Integer pageSize);
     WrongBookSummary summary(String studentName);
     List<StatItem> distribution(String studentName);
+    /** 复习优先级清单：未掌握、错得多、最近错的优先 */
+    List<WrongQuestionItem> priority(String studentName, Integer limit);
 }

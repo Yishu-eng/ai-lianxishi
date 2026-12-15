@@ -61,6 +61,10 @@ public class StatController {
     @GetMapping("/weak-knowledge")
     public Result<?> weakKnowledge() { return Result.ok(statService.weakKnowledge()); }
 
+    @Operation(summary = "知识点掌握趋势（前后半程正确率对比）")
+    @GetMapping("/mastery-trend")
+    public Result<?> masteryTrend() { return Result.ok(statService.masteryTrend()); }
+
     @Operation(summary = "刷新统计缓存（仅老师）")
     @RequireRole("teacher")
     @PostMapping("/refresh")

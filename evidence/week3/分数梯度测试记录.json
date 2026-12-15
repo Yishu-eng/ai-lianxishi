@@ -1,0 +1,218 @@
+{
+  "time": "2026-12-11 14:44:45",
+  "gradientScores": {
+    "梯度-学霸考生": 90,
+    "梯度-中等考生": 65,
+    "梯度-及格考生": 40,
+    "梯度-偏科考生": 50
+  },
+  "ranking": [
+    {
+      "avgScore": 90,
+      "name": "梯度-学霸考生",
+      "passRate": 100,
+      "maxScore": 90,
+      "value": 1,
+      "totalScore": 90
+    },
+    {
+      "avgScore": 65,
+      "name": "梯度-中等考生",
+      "passRate": 100,
+      "maxScore": 65,
+      "value": 1,
+      "totalScore": 65
+    },
+    {
+      "avgScore": 50,
+      "name": "梯度-偏科考生",
+      "passRate": 0,
+      "maxScore": 50,
+      "value": 1,
+      "totalScore": 50
+    },
+    {
+      "avgScore": 40,
+      "name": "梯度-及格考生",
+      "passRate": 0,
+      "maxScore": 40,
+      "value": 1,
+      "totalScore": 40
+    }
+  ],
+  "wrongBookSummary": {
+    "total": 12,
+    "unmastered": 12,
+    "mastered": 0,
+    "knowledgeCount": 10,
+    "weeklyNew": 12,
+    "repeatWrong": 0,
+    "topWeakKnowledge": "异常与集合"
+  },
+  "priorityTop": [
+    {
+      "questionId": 594,
+      "title": "【真题】Vuex / Pinia 中 store 通常包含哪些核心概念？",
+      "type": 2,
+      "difficulty": 1,
+      "optionsJson": "[{\"key\": \"A\", \"text\": \"state\"}, {\"key\": \"B\", \"text\": \"getters\"}, {\"key\": \"C\", \"text\": \"actions\"}, {\"key\": \"D\", \"text\": \"template\"}]",
+      "correctAnswer": "ABC",
+      "analysis": "状态管理库核心是 state、getters、actions（Pinia 中 mutation 并入 actions）；template 属于组件模板。",
+      "knowledge": "状态管理",
+      "studentAnswer": "A",
+      "wrongCount": 1,
+      "lastCorrect": 0,
+      "lastAnswerTime": "2026-12-11 14:43"
+    },
+    {
+      "questionId": 595,
+      "title": "【真题】关于 Java 异常，下列说法正确的有？",
+      "type": 2,
+      "difficulty": 2,
+      "optionsJson": "[{\"key\": \"A\", \"text\": \"Error 和 Exception 都继承 Throwable\"}, {\"key\": \"B\", \"text\": \"RuntimeException 是非受检异常\"}, {\"key\": \"C\", \"text\": \"finally 块通常会执行\"}, {\"key\": \"D\", \"text\": \"try 块必须有 catch 才能编译\"}]",
+      "correctAnswer": "ABC",
+      "analysis": "Throwable 派生 Error 与 Exception； RuntimeException 非受检；finally 通常执行；try 可只配 finally。",
+      "knowledge": "异常与集合",
+      "studentAnswer": "A",
+      "wrongCount": 1,
+      "lastCorrect": 0,
+      "lastAnswerTime": "2026-12-11 14:43"
+    },
+    {
+      "questionId": 596,
+      "title": "【真题】数据库事务的 ACID 特性包括？",
+      "type": 2,
+      "difficulty": 2,
+      "optionsJson": "[{\"key\": \"A\", \"text\": \"原子性 Atomicity\"}, {\"key\": \"B\", \"text\": \"一致性 Consistency\"}, {\"key\": \"C\", \"text\": \"隔离性 Isolation\"}, {\"key\": \"D\", \"text\": \"持久性 Durability\"}]",
+      "correctAnswer": "ABCD",
+      "analysis": "ACID 即原子性、一致性、隔离性、持久性，是事务的四个基本特性。",
+      "knowledge": "事务管理",
+      "studentAnswer": "A",
+      "wrongCount": 1,
+      "lastCorrect": 0,
+      "lastAnswerTime": "2026-12-11 14:43"
+    },
+    {
+      "questionId": 597,
+      "title": "【真题】下列关于 MySQL 索引的说法正确的有？",
+      "type": 2,
+      "difficulty": 2,
+      "optionsJson": "[{\"key\": \"A\", \"text\": \"索引能加速查询\"}, {\"key\": \"B\", \"text\": \"索引会降低写入速度\"}, {\"key\": \"C\", \"text\": \"InnoDB 默认使用 B+ 树索引\"}, {\"key\": \"D\", \"text\": \"索引越多越好\"}]",
+      "correctAnswer": "ABC",
+      "analysis": "索引加速查询但增加写入维护成本；InnoDB 使用 B+ 树；索引并非越多越好。",
+      "knowledge": "索引与优化",
+      "studentAnswer": "A",
+      "wrongCount": 1,
+      "lastCorrect": 0,
+      "lastAnswerTime": "2026-12-11 14:43"
+    },
+    {
+      "questionId": 598,
+      "title": "【真题】MySQL InnoDB 常见的锁类型有？",
+      "type": 2,
+      "difficulty": 2,
+      "optionsJson": "[{\"key\": \"A\", \"text\": \"共享锁 S\"}, {\"key\": \"B\", \"text\": \"排他锁 X\"}, {\"key\": \"C\", \"text\": \"意向锁\"}, {\"key\": \"D\", \"text\": \"表级心想锁\"}]",
+      "correctAnswer": "ABC",
+      "analysis": "InnoDB 支持共享锁、排他锁以及意向共享/意向排他锁；D 为干扰项。",
+      "knowledge": "事务与锁",
+      "studentAnswer": "A",
+      "wrongCount": 1,
+      "lastCorrect": 0,
+      "lastAnswerTime": "2026-12-11 14:43"
+    }
+  ],
+  "masteryTrend": [
+    {
+      "earlyRate": 100,
+      "total": 6,
+      "recentRate": 33,
+      "delta": -67,
+      "knowledge": "ECharts 图表"
+    },
+    {
+      "earlyRate": 75,
+      "total": 9,
+      "recentRate": 20,
+      "delta": -55,
+      "knowledge": "RESTful 接口"
+    },
+    {
+      "earlyRate": 83,
+      "total": 13,
+      "recentRate": 43,
+      "delta": -40,
+      "knowledge": "变量与类型"
+    },
+    {
+      "earlyRate": 56,
+      "total": 18,
+      "recentRate": 33,
+      "delta": -23,
+      "knowledge": "异常与集合"
+    },
+    {
+      "earlyRate": 75,
+      "total": 9,
+      "recentRate": 60,
+      "delta": -15,
+      "knowledge": "索引与优化"
+    },
+    {
+      "earlyRate": 75,
+      "total": 9,
+      "recentRate": 60,
+      "delta": -15,
+      "knowledge": "状态管理"
+    },
+    {
+      "earlyRate": 67,
+      "total": 25,
+      "recentRate": 54,
+      "delta": -13,
+      "knowledge": "面向对象"
+    },
+    {
+      "earlyRate": 57,
+      "total": 14,
+      "recentRate": 71,
+      "delta": 14,
+      "knowledge": "自动配置"
+    },
+    {
+      "earlyRate": 50,
+      "total": 5,
+      "recentRate": 67,
+      "delta": 17,
+      "knowledge": "组件与路由"
+    },
+    {
+      "earlyRate": 33,
+      "total": 6,
+      "recentRate": 67,
+      "delta": 34,
+      "knowledge": "事务管理"
+    },
+    {
+      "earlyRate": 33,
+      "total": 6,
+      "recentRate": 67,
+      "delta": 34,
+      "knowledge": "事务与锁"
+    },
+    {
+      "earlyRate": 33,
+      "total": 6,
+      "recentRate": 100,
+      "delta": 67,
+      "knowledge": "SQL 查询"
+    }
+  ],
+  "overview": {
+    "questionCount": 119,
+    "answerCount": 138,
+    "userCount": 2,
+    "avgScore": 27,
+    "paperCount": 30,
+    "examCount": 16
+  }
+}

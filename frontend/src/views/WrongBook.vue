@@ -6,19 +6,30 @@
     </div>
 
     <el-row :gutter="12" class="summary-row">
-      <el-col :span="6">
+      <el-col :span="4">
         <div class="summary-card total"><div class="num">{{ summary.total }}</div><div class="label">历史错题</div></div>
       </el-col>
-      <el-col :span="6">
+      <el-col :span="4">
         <div class="summary-card danger"><div class="num">{{ summary.unmastered }}</div><div class="label">尚未掌握</div></div>
       </el-col>
-      <el-col :span="6">
+      <el-col :span="4">
         <div class="summary-card success"><div class="num">{{ summary.mastered }}</div><div class="label">已经掌握</div></div>
       </el-col>
-      <el-col :span="6">
+      <el-col :span="4">
         <div class="summary-card info"><div class="num">{{ summary.knowledgeCount }}</div><div class="label">涉及知识点</div></div>
       </el-col>
+      <el-col :span="4">
+        <div class="summary-card warn"><div class="num">{{ summary.weeklyNew || 0 }}</div><div class="label">近7天新增</div></div>
+      </el-col>
+      <el-col :span="4">
+        <div class="summary-card repeat"><div class="num">{{ summary.repeatWrong || 0 }}</div><div class="label">反复错≥2次</div></div>
+      </el-col>
     </el-row>
+
+    <div class="page-card weak-tip" v-if="summary.topWeakKnowledge">
+      <span class="weak-badge">重点攻克</span>
+      当前错题最集中的知识点是 <strong>{{ summary.topWeakKnowledge }}</strong>，建议优先安排该知识点的专项练习。
+    </div>
 
     <el-row :gutter="16">
       <el-col :span="12">
@@ -43,6 +54,23 @@
         </div>
       </el-col>
     </el-row>
+
+    <div class="page-card">
+      <h3 class="page-title">优先攻克清单 <span class="sub-title">未掌握、错得多的排前面</span></h3>
+      <el-table :data="priority" stripe size="small">
+        <el-table-column type="index" label="顺序" width="60" align="center" />
+        <el-table-column prop="title" label="题目" min-width="300" show-overflow-tooltip />
+        <el-table-column prop="knowledge" label="知识点" width="130" />
+        <el-table-column prop="wrongCount" label="错误次数" width="90" align="center" />
+        <el-table-column label="状态" width="90" align="center">
+          <template #default="{ row }">
+            <el-tag size="small" :type="row.lastCorrect === 1 ? 'success' : 'danger'">
+              {{ row.lastCorrect === 1 ? '已掌握' : '未掌握' }}
+            </el-tag>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
 
     <div class="page-card">
       <div class="toolbar">
@@ -110,13 +138,14 @@ import { ref, reactive, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
 import {
-  wrongBookQuestions, wrongBookSummary, wrongBookDistribution,
+  wrongBookQuestions, wrongBookSummary, wrongBookDistribution, wrongBookPriority,
   statKnowledgeMastery, categoryTree
 } from '../api'
 
 const router = useRouter()
 const chartRef = ref()
-const rows = ref([]), mastery = ref([]), summary = ref({ total:0, unmastered:0, mastered:0, knowledgeCount:0 })
+const rows = ref([]), mastery = ref([]), priority = ref([])
+const summary = ref({ total:0, unmastered:0, mastered:0, knowledgeCount:0, weeklyNew:0, repeatWrong:0, topWeakKnowledge:'' })
 const total = ref(0), pageNum = ref(1), pageSize = ref(8), loading = ref(false)
 const knowledgeOptions = ref([])
 const filters = reactive({ knowledge:'', status:'all', difficulty:null, keyword:'' })
@@ -155,10 +184,12 @@ function practice(row) {
 }
 
 onMounted(async () => {
-  const [sum, dist, m, tree] = await Promise.all([
-    wrongBookSummary(), wrongBookDistribution(), statKnowledgeMastery(), categoryTree()
+  const [sum, dist, m, tree, pri] = await Promise.all([
+    wrongBookSummary(), wrongBookDistribution(), statKnowledgeMastery(), categoryTree(),
+    wrongBookPriority({ limit: 5 })
   ])
   summary.value = sum.data || summary.value
+  priority.value = pri.data || []
   mastery.value = (m.data || []).filter(x => x.knowledge)
   knowledgeOptions.value = flatLeaf(tree.data || [])
   await nextTick()
@@ -184,6 +215,11 @@ onMounted(async () => {
 .summary-card.danger { background: linear-gradient(135deg,#e0526a,#e8963a); }
 .summary-card.success { background: linear-gradient(135deg,#2fa36b,#3aa7b5); }
 .summary-card.info { background: linear-gradient(135deg,#3aa7b5,#5b7ede); }
+.summary-card.warn { background: linear-gradient(135deg,#e8963a,#e0526a); }
+.summary-card.repeat { background: linear-gradient(135deg,#7b6fe0,#e0526a); }
+.weak-tip { margin-top:16px; padding:12px 18px; font-size:13px; }
+.weak-badge { display:inline-block; background:#e0526a; color:#fff; border-radius:10px; padding:2px 10px; margin-right:8px; font-size:12px; }
+.sub-title { font-size:12px; color:#909399; font-weight:400; margin-left:8px; }
 .summary-card .num { font-size: 30px; font-weight: 700; line-height: 1.2; }
 .summary-card .label { font-size: 13px; opacity: .9; margin-top: 4px; }
 .chart-box { width: 100%; }

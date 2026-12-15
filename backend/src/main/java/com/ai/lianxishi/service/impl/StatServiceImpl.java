@@ -105,6 +105,11 @@ public class StatServiceImpl implements StatService {
         return cached("weak-knowledge", statMapper::weakKnowledge);
     }
 
+    @Override
+    public List<Map<String, Object>> masteryTrend() {
+        return cached("mastery-trend", statMapper::masteryTrend);
+    }
+
     /** 手动刷新：清除所有统计缓存（含不同 limit/period 组合），下次查询立即回源查库 */
     @Override
     public int refresh() {

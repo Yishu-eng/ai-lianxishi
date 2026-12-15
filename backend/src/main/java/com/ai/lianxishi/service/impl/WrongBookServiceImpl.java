@@ -48,4 +48,10 @@ public class WrongBookServiceImpl implements WrongBookService {
     public List<StatItem> distribution(String studentName) {
         return wrongBookMapper.distribution(studentName);
     }
+
+    @Override
+    public List<WrongQuestionItem> priority(String studentName, Integer limit) {
+        int n = (limit == null || limit <= 0) ? 10 : Math.min(limit, 50);
+        return wrongBookMapper.priority(studentName, n);
+    }
 }

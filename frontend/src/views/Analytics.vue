@@ -58,6 +58,12 @@
     </el-row>
 
     <div class="page-card">
+      <h3 class="page-title">知识点掌握趋势（前期 vs 近期正确率）</h3>
+      <p style="font-size:12px;color:#909399;margin:-4px 0 8px">把每个知识点的作答按时间分前后两半，对比正确率，正值代表进步、负值代表退步。仅统计作答≥4次的知识点。</p>
+      <div ref="trendRef" class="chart-box" style="height:340px"></div>
+    </div>
+
+    <div class="page-card">
       <h3 class="page-title">薄弱知识点诊断</h3>
       <el-alert v-if="weakList.length === 0" type="success" :closable="false"
         title="当前没有正确率低于 60% 的薄弱知识点，继续保持！" show-icon />
@@ -103,12 +109,12 @@ import { useUserStore } from '../stores/user'
 import {
   statKnowledgeDistribution, statWrongDistribution,
   statKnowledgeMastery, statHotQuestions, categoryTree,
-  statDifficultyAnalysis, statTypeAnalysis, statWeakKnowledge, statRefresh
+  statDifficultyAnalysis, statTypeAnalysis, statWeakKnowledge, statMasteryTrend, statRefresh
 } from '../api'
 
 const userStore = useUserStore()
 const pieRef = ref(), wrongRef = ref(), radarRef = ref(), treeRef = ref()
-const difficultyRef = ref(), typeRef = ref()
+const difficultyRef = ref(), typeRef = ref(), trendRef = ref()
 const hotQuestions = ref([])
 const weakList = ref([])
 const charts = []
@@ -122,10 +128,10 @@ async function refreshStats() {
 }
 
 onMounted(async () => {
-  const [dist, wrong, mastery, hot, tree, difficulty, type, weak] = await Promise.all([
+  const [dist, wrong, mastery, hot, tree, difficulty, type, weak, trend] = await Promise.all([
     statKnowledgeDistribution(), statWrongDistribution(),
     statKnowledgeMastery(), statHotQuestions(10), categoryTree(),
-    statDifficultyAnalysis(), statTypeAnalysis(), statWeakKnowledge()
+    statDifficultyAnalysis(), statTypeAnalysis(), statWeakKnowledge(), statMasteryTrend()
   ])
 
   const distData = (dist.data || []).filter(x => x.name && x.value > 0)
@@ -249,6 +255,32 @@ onMounted(async () => {
     color: ['#5b7ede','#2fa36b','#e8963a','#b07de0']
   })
   charts.push(typeChart)
+
+  // 掌握趋势：前后半程正确率对比（分组横向条形图）
+  const trendData = (trend.data || []).filter(x => x.knowledge)
+  const trendChart = echarts.init(trendRef.value)
+  trendChart.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: params => {
+        const name = params[0]?.name || ''
+        let s = name + '<br/>'
+        params.forEach(p => { s += `${p.marker}${p.seriesName}: ${p.value}%<br/>` })
+        const d = trendData.find(x => x.knowledge === name)
+        if (d) s += `<b>变化：${d.delta > 0 ? '+' : ''}${d.delta}%</b>`
+        return s
+      } },
+    legend: { data: ['前期正确率', '近期正确率'], top: 0 },
+    grid: { left: 100, right: 40, top: 36, bottom: 20 },
+    xAxis: { type: 'value', max: 100, axisLabel: { formatter: '{value}%' } },
+    yAxis: { type: 'category', data: trendData.map(x => x.knowledge), axisLabel: { fontSize: 11 } },
+    series: [
+      { name: '前期正确率', type: 'bar', data: trendData.map(x => x.earlyRate || 0),
+        itemStyle: { color: '#a9b4c8', borderRadius: [0, 4, 4, 0] } },
+      { name: '近期正确率', type: 'bar', data: trendData.map(x => x.recentRate || 0),
+        itemStyle: { color: '#5b7ede', borderRadius: [0, 4, 4, 0] } }
+    ]
+  })
+  charts.push(trendChart)
 
   window.addEventListener('resize', () => charts.forEach(c => c.resize()))
 })

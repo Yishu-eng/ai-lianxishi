@@ -1,0 +1,223 @@
+{
+  "summary": {
+    "date": "2026-12-14 12:53:36",
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "bankTotal": 123,
+    "realQuestions": 123,
+    "judgeHard": 3,
+    "shortEasy": 4,
+    "shortMid": 4,
+    "indexOptimization": "exam_answer 增加 idx_question + idx_correct；EXPLAIN type ALL->ref，扫描行 138->59"
+  },
+  "cases": [
+    {
+      "caseId": "W4-01",
+      "name": "教师登录",
+      "expect": "code=200且返回token",
+      "actual": 200,
+      "pass": true,
+      "note": "",
+      "time": "12:53:34"
+    },
+    {
+      "caseId": "W4-02",
+      "name": "学生登录",
+      "expect": "code=200且返回token",
+      "actual": 200,
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-03",
+      "name": "真题总量（第五批导入后）",
+      "expect": "真题>=123道",
+      "actual": 123,
+      "pass": true,
+      "note": "共2页，total=123",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-04",
+      "name": "判断题困难题补齐",
+      "expect": ">=3道",
+      "actual": 3,
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-05",
+      "name": "简答题简单题补齐",
+      "expect": ">=4道",
+      "actual": 4,
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-06",
+      "name": "简答题中等题补齐",
+      "expect": ">=4道",
+      "actual": 4,
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-07",
+      "name": "知识点分布（索引优化后）",
+      "expect": "code=200且返回非空列表",
+      "actual": "code=200 条数=12",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-08",
+      "name": "错题分布（索引优化后）",
+      "expect": "code=200且返回非空列表",
+      "actual": "code=200 条数=12",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-09",
+      "name": "知识点掌握度（索引优化后）",
+      "expect": "code=200且返回非空列表",
+      "actual": "code=200 条数=12",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-10",
+      "name": "热门题（索引优化后）",
+      "expect": "code=200且返回非空列表",
+      "actual": "code=200 条数=10",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-11",
+      "name": "数据总览（索引优化后）",
+      "expect": "code=200且返回非空对象",
+      "actual": "code=200 字段数=6",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-12",
+      "name": "难度分析（索引优化后）",
+      "expect": "code=200且返回非空列表",
+      "actual": "code=200 条数=3",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-13",
+      "name": "题型分析（索引优化后）",
+      "expect": "code=200且返回非空列表",
+      "actual": "code=200 条数=4",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-14",
+      "name": "薄弱诊断（索引优化后）",
+      "expect": "code=200且返回非空列表",
+      "actual": "code=200 条数=4",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-15",
+      "name": "掌握趋势（索引优化后）",
+      "expect": "code=200且返回非空列表",
+      "actual": "code=200 条数=12",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-16",
+      "name": "排行榜-all",
+      "expect": "code=200且返回列表",
+      "actual": "code=200 条数=10",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-17",
+      "name": "排行榜-week",
+      "expect": "code=200且返回列表",
+      "actual": "code=200 条数=5",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-18",
+      "name": "排行榜-month",
+      "expect": "code=200且返回列表",
+      "actual": "code=200 条数=10",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-19",
+      "name": "错题本概览",
+      "expect": "code=200且返回对象",
+      "actual": "code=200 keys=['total', 'unmastered', 'mastered', 'knowledgeCount', 'weeklyNew']",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-20",
+      "name": "复习优先级清单",
+      "expect": "code=200且返回列表",
+      "actual": "code=200 条数=5",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-21",
+      "name": "学生刷新统计被拒",
+      "expect": "HTTP 401",
+      "actual": "HTTP 401 code=401",
+      "pass": true,
+      "note": "",
+      "time": "12:53:35"
+    },
+    {
+      "caseId": "W4-22",
+      "name": "老师刷新统计成功",
+      "expect": "code=200",
+      "actual": 200,
+      "pass": true,
+      "note": "",
+      "time": "12:53:36"
+    },
+    {
+      "caseId": "W4-23",
+      "name": "错题本未登录被拒",
+      "expect": "HTTP 401",
+      "actual": "HTTP 401",
+      "pass": true,
+      "note": "",
+      "time": "12:53:36"
+    }
+  ]
+}
