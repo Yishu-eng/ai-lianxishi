@@ -84,7 +84,8 @@ CREATE TABLE IF NOT EXISTS exam_record (
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     INDEX idx_paper (paper_id),
     INDEX idx_student (student_name),
-    INDEX idx_status_submit (status, submit_time)
+    INDEX idx_status_submit (status, submit_time),
+    INDEX idx_student_status (student_name, status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='考试记录表';
 
 -- 7. 答题明细表

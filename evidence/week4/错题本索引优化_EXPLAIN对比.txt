@@ -1,0 +1,45 @@
+错题本查询链路索引优化 EXPLAIN 对比（2026-12-17）
+背景：错题本 list/count/distribution/summary/priority 五个查询都同时按 er.student_name 与 er.status IN(1,2) 过滤。
+优化前 exam_record 只有 idx_student(student_name) 与 idx_status_submit(status,submit_time) 两个索引，
+优化器只能二选一：用 idx_student 定位考生后，status 条件靠 Using where 回表过滤。
+本轮新增复合索引 idx_student_status(student_name, status)。
+
+SQL（distribution 查询，考生=演示考生）:
+SELECT COALESCE(c.name,'未分类'), COUNT(*) FROM exam_answer ea JOIN exam_record er ON er.id=ea.record_id AND er.status IN (1,2) JOIN question q ON q.id=ea.question_id AND q.is_deleted=0 LEFT JOIN question_category c ON c.id=q.category_id AND c.is_deleted=0 WHERE (ea.is_correct=0 OR ea.is_correct IS NULL) AND er.student_name='演示考生' GROUP BY c.id,c.name ORDER BY COUNT(*) DESC
+
+=== 优化前（exam_record 仅 idx_student / idx_status_submit，加索引前实测）===
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	er	NULL	ref	PRIMARY,idx_student,idx_status_submit	idx_student	402	const	7	89.47	Using where; Using temporary; Using filesort
+1	SIMPLE	ea	NULL	ref	idx_record,idx_question,idx_correct	idx_record	8	ai_lianxishi.er.id	8	43.48	Using where
+1	SIMPLE	q	NULL	eq_ref	PRIMARY	PRIMARY	8	ai_lianxishi.ea.question_id	1	10.00	Using where
+1	SIMPLE	c	NULL	eq_ref	PRIMARY	PRIMARY	8	ai_lianxishi.q.category_id	1	100.00	Using where
+er: type=ref key=idx_student rows=7 filtered=89.47 Extra=Using where; Using temporary; Using filesort
+（说明：status 条件未走索引，靠 Using where 回表过滤；优化器在 idx_student 与 idx_status_submit 之间选了 idx_student）
+
+=== 优化后（新增 idx_student_status(student_name,status)，优化器实际选择）===
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	er	NULL	ref	PRIMARY,idx_student,idx_status_submit,idx_student_status	idx_student	402	const	7	89.47	Using where; Using temporary; Using filesort
+1	SIMPLE	ea	NULL	ref	idx_record,idx_question,idx_correct	idx_record	8	ai_lianxishi.er.id	8	43.48	Using where
+1	SIMPLE	q	NULL	eq_ref	PRIMARY	PRIMARY	8	ai_lianxishi.ea.question_id	1	10.00	Using where
+1	SIMPLE	c	NULL	eq_ref	PRIMARY	PRIMARY	8	ai_lianxishi.q.category_id	1	100.00	Using where
+
+=== 优化后 FORCE INDEX(idx_student_status) 强制走新索引 ===
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	er	NULL	range	idx_student_status	idx_student_status	403	NULL	7	100.00	Using where; Using index; Using temporary; Using filesort
+1	SIMPLE	ea	NULL	ref	idx_record,idx_question,idx_correct	idx_record	8	ai_lianxishi.er.id	8	43.48	Using where
+1	SIMPLE	q	NULL	eq_ref	PRIMARY	PRIMARY	8	ai_lianxishi.ea.question_id	1	10.00	Using where
+1	SIMPLE	c	NULL	eq_ref	PRIMARY	PRIMARY	8	ai_lianxishi.q.category_id	1	100.00	Using where
+
+=== status 分布（解释优化器选择）===
+status	c
+0	3
+1	16
+
+=== 结论（如实记录，不夸大）===
+1. 新索引进入 possible_keys，但优化器在默认 EXPLAIN 下仍选 idx_student：exam_record 仅 19 行、status 只有 0(3行)和 1(16行)，
+   status IN(1,2) 覆盖 16/19 行几乎无区分度，优化器判定按 student_name 单列定位已足够，这是基于代价的正确选择。
+2. FORCE INDEX 强制走新索引时 type=range、Extra 出现 Using index：student_name 与 status 两个条件都在索引内完成判断、不回表读数据行，
+   证明新索引结构本身可用；当数据规模增长、status 分布更有区分度后，该复合索引可被优化器自然选用。
+3. GROUP BY/ORDER BY 的 Using temporary、Using filesort 仍存在，这是聚合排序本身所需，索引未消除，不作声称。
+4. 本轮不虚构耗时收益：小规模数据下复合索引的实际耗时差异不显著，价值体现在覆盖索引与大数据量下的可选用性。
+5. idx_student_status 已同步写入 schema.sql，新建库自动具备。

@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-17",
+  "total": 30,
+  "passed": 30,
+  "cases": [
+    {
+      "id": "W4C-01",
+      "name": "教师登录",
+      "expected": "拿到token",
+      "actual": "有",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-02",
+      "name": "学生登录",
+      "expected": "拿到token",
+      "actual": "有",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-03",
+      "name": "题库总量（第七批后）",
+      "expected": ">=175",
+      "actual": 175,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-04",
+      "name": "真题总量（第七批后）",
+      "expected": ">=160",
+      "actual": 160,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-05",
+      "name": "多选中等题数（补齐薄弱格）",
+      "expected": ">=12",
+      "actual": 12,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-06",
+      "name": "判断中等题数（补齐薄弱格）",
+      "expected": ">=12",
+      "actual": 12,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-07",
+      "name": "判断困难题数（补齐薄弱格）",
+      "expected": ">=11",
+      "actual": 11,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-08",
+      "name": "简答简单题数（补齐薄弱格）",
+      "expected": ">=11",
+      "actual": 11,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-09",
+      "name": "简答中等题数（补齐薄弱格）",
+      "expected": ">=12",
+      "actual": 12,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-10",
+      "name": "错题本分页-结构",
+      "expected": "含records/total",
+      "actual": "records,total,size,current,pages",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-11",
+      "name": "错题本分页-总条数",
+      "expected": ">=2",
+      "actual": 2,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-12",
+      "name": "错题本概览-字段数",
+      "expected": ">=7",
+      "actual": 7,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-13",
+      "name": "错题本概览-已掌握+未掌握=总数",
+      "expected": "2",
+      "actual": "2+0",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-14",
+      "name": "错题知识点分布",
+      "expected": "非空列表",
+      "actual": "2条",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-15",
+      "name": "复习优先级清单",
+      "expected": "<=5条",
+      "actual": "2条",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-16",
+      "name": "分页参数兜底（pageSize封顶100）",
+      "expected": "<=100",
+      "actual": 100,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-17",
+      "name": "统计回归 knowledge-distribution",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-18",
+      "name": "统计回归 wrong-distribution",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-19",
+      "name": "统计回归 knowledge-mastery",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-20",
+      "name": "统计回归 hot-questions",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-21",
+      "name": "统计回归 ranking",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-22",
+      "name": "统计回归 overview",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-23",
+      "name": "统计回归 score-trend",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-24",
+      "name": "统计回归 difficulty-analysis",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-25",
+      "name": "统计回归 type-analysis",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-26",
+      "name": "统计回归 weak-knowledge",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-27",
+      "name": "统计回归 mastery-trend",
+      "expected": "code=200且非空",
+      "actual": "HTTP200",
+      "result": "通过"
+    },
+    {
+      "id": "W4C-28",
+      "name": "学生刷新统计被拒",
+      "expected": "HTTP 401",
+      "actual": 401,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-29",
+      "name": "错题本未登录被拒",
+      "expected": "HTTP 401",
+      "actual": 401,
+      "result": "通过"
+    },
+    {
+      "id": "W4C-30",
+      "name": "教师统计总览可访问",
+      "expected": "HTTP 200",
+      "actual": 200,
+      "result": "通过"
+    }
+  ]
+}
